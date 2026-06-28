@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme variables ── */
+html.dark {
+  --color-bg: #0a0a0a;
+  --color-surface: #1a1a1a;
+  --color-border: #2a2a2a;
+  --color-accent: #f5c518;
+  --color-accent-hover: #ffe566;
+  --color-text: #ffffff;
+  --color-subtext: #888888;
+  --color-win: #22c55e;
+  --color-loss: #ef4444;
+  --color-accent-rgb: 245, 197, 24;
+  --color-on-accent: #000000;
+  --color-surface-alt: #2a2a2a;
+}
+
+html.light {
+  --color-bg: #f0f0f0;
+  --color-surface: #ffffff;
+  --color-border: #dddddd;
+  --color-accent: #c9a400;
+  --color-accent-hover: #b89200;
+  --color-text: #111111;
+  --color-subtext: #555555;
+  --color-win: #22c55e;
+  --color-loss: #ef4444;
+  --color-accent-rgb: 201, 164, 0;
+  --color-on-accent: #000000;
+  --color-surface-alt: #e8e8e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.font-heading {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* ── Card component ── */
+.card {
+  position: relative;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.625rem;
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+}
+
+.card:hover {
+  box-shadow: 0 0 14px rgba(var(--color-accent-rgb), 0.3);
+  border-color: rgba(var(--color-accent-rgb), 0.4);
+}
+
+/* ── Bet pill buttons ── */
+.bet-pill {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  transition: color 0.25s, border-color 0.25s;
+  z-index: 0;
+}
+
+.bet-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+  z-index: -1;
+}
+
+.bet-pill:hover:not(:disabled)::before {
+  transform: scaleX(1);
+}
+
+.bet-pill:hover:not(:disabled) {
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.bet-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Flip buttons ── */
+.flip-btn {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  min-height: 60px;
+  font-size: 1.25rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.flip-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.flip-btn-heads {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: 0 4px 16px rgba(var(--color-accent-rgb), 0.35);
+}
+
+.flip-btn-heads:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.flip-btn-tails {
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+}
+
+.flip-btn-tails:hover:not(:disabled) {
+  background-color: rgba(var(--color-accent-rgb), 0.1);
+}
+
+/* ── Theme-aware inputs ── */
+.input-app {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: 0.5rem;
+  transition: border-color 0.15s;
+}
+
+.input-app:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* ── Nav active underline (mobile) ── */
+.nav-item-mobile {
+  position: relative;
+}
+
+.nav-item-mobile.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background-color: var(--color-accent);
+  border-radius: 1px;
+}

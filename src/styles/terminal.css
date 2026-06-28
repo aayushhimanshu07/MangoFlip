@@ -1,0 +1,48 @@
+.terminal-root {
+  background-color: #0d0d0d;
+  color: #00ff88;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.terminal-topbar {
+  background-color: #111111;
+  border-bottom: 1px solid #1a3a2a;
+  color: #00cc6a;
+}
+
+.terminal-output {
+  scrollbar-color: #1a3a2a #0d0d0d;
+}
+
+.terminal-line {
+  margin-bottom: 2px;
+}
+
+.terminal-input-bar {
+  background-color: #111111;
+  border-top: 1px solid #1a3a2a;
+}
+
+.terminal-prompt {
+  color: #00ff88;
+  font-weight: bold;
+}
+
+.terminal-input {
+  color: #00ff88;
+  caret-color: #00ff88;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.terminal-cursor {
+  animation: terminal-blink 1s step-end infinite;
+  color: #00ff88;
+}
+
+@keyframes terminal-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
