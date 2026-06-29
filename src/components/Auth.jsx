@@ -1,12 +1,49 @@
 import { useState } from 'react'
 import { supabase, usernameToEmail, friendlyError } from '../supabaseClient'
 
+const MANGO_PARTICLES = [
+  { left: '6%', size: 32, duration: 24, delay: 0, opacity: 0.12 },
+  { left: '18%', size: 22, duration: 20, delay: 3, opacity: 0.09 },
+  { left: '32%', size: 48, duration: 28, delay: 1, opacity: 0.15 },
+  { left: '45%', size: 26, duration: 22, delay: 6, opacity: 0.1 },
+  { left: '58%', size: 38, duration: 26, delay: 2, opacity: 0.13 },
+  { left: '72%', size: 20, duration: 18, delay: 8, opacity: 0.08 },
+  { left: '85%', size: 44, duration: 30, delay: 4, opacity: 0.14 },
+  { left: '94%', size: 28, duration: 21, delay: 7, opacity: 0.11 },
+  { left: '12%', size: 36, duration: 25, delay: 10, opacity: 0.1 },
+  { left: '52%', size: 24, duration: 19, delay: 12, opacity: 0.09 },
+  { left: '78%', size: 52, duration: 32, delay: 5, opacity: 0.15 },
+  { left: '38%', size: 30, duration: 23, delay: 9, opacity: 0.12 },
+]
+
+function MangoBackground({ subtle = false }) {
+  return (
+    <div className="mango-bg">
+      {MANGO_PARTICLES.map((p, i) => (
+        <span
+          key={i}
+          className="mango-particle"
+          style={{
+            left: p.left,
+            fontSize: p.size,
+            animationDuration: `${p.duration}s`,
+            animationDelay: `${p.delay}s`,
+            '--mango-opacity': subtle ? Math.min(p.opacity, 0.05) : p.opacity,
+          }}
+        >
+          🥭
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function ThemeToggle({ theme, onToggle }) {
   return (
     <button
       type="button"
       onClick={onToggle}
-      className="absolute top-4 right-4 flex items-center justify-center w-9 h-9 rounded-lg bg-app-surface-alt border border-app-border text-app-text hover:border-app-accent transition-colors"
+      className="absolute top-4 right-4 z-20 flex items-center justify-center w-9 h-9 rounded-lg bg-app-surface-alt border border-app-border text-app-text hover:border-app-accent transition-colors"
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
     >
       {theme === 'dark' ? '🌙' : '☀️'}
@@ -14,8 +51,40 @@ function ThemeToggle({ theme, onToggle }) {
   )
 }
 
+function Landing({ onLogin, onSignup }) {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center relative bg-[#0a0a0a] px-4">
+      <MangoBackground />
+      <div className="relative z-10 flex flex-col items-center text-center">
+        <h1 className="font-display font-extrabold text-[#f5c518] text-5xl md:text-[72px] leading-tight animate-fade-in-up">
+          MangoFlip
+        </h1>
+        <p className="mt-4 text-[#888888] text-lg font-light animate-fade-in-up-delay">
+          Flip. Win. Send. Repeat.
+        </p>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4 animate-fade-in-up-delay-2">
+          <button
+            type="button"
+            onClick={onLogin}
+            className="min-w-[140px] min-h-[52px] px-8 rounded-full bg-[#f5c518] text-black font-semibold text-base hover:bg-[#ffe566] transition-colors"
+          >
+            Login
+          </button>
+          <button
+            type="button"
+            onClick={onSignup}
+            className="min-w-[140px] min-h-[52px] px-8 rounded-full bg-transparent border-2 border-[#f5c518] text-[#f5c518] font-semibold text-base hover:bg-[#f5c518]/10 transition-colors"
+          >
+            Sign Up
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function Auth({ theme, onToggleTheme, onAuthSuccess }) {
-  const [tab, setTab] = useState('login')
+  const [screen, setScreen] = useState('landing')
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -26,6 +95,11 @@ export default function Auth({ theme, onToggleTheme, onAuthSuccess }) {
     setError('')
     setPassword('')
     setConfirmPassword('')
+  }
+
+  const goToLanding = () => {
+    resetForm()
+    setScreen('landing')
   }
 
   const handleLogin = async (e) => {
@@ -104,34 +178,44 @@ export default function Auth({ theme, onToggleTheme, onAuthSuccess }) {
     }
   }
 
+  if (screen === 'landing') {
+    return (
+      <>
+        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+        <Landing
+          onLogin={() => {
+            resetForm()
+            setScreen('login')
+          }}
+          onSignup={() => {
+            resetForm()
+            setScreen('signup')
+          }}
+        />
+      </>
+    )
+  }
+
+  const isLogin = screen === 'login'
+
   return (
     <div className="min-h-screen flex items-center justify-center p-3 bg-app-bg relative">
       <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-      <div className="card w-full max-w-md p-5 md:p-6">
-        <h1 className="font-heading text-3xl font-bold text-app-accent text-center mb-1">
-          MangoFlip
-        </h1>
-        <p className="text-app-subtext text-center mb-5 text-sm">Bet coins. Flip. Win big.</p>
+      <div className="card w-full max-w-md p-5 md:p-6 relative z-10">
+        <button
+          type="button"
+          onClick={goToLanding}
+          className="text-app-subtext text-sm mb-4 hover:text-app-accent transition-colors"
+        >
+          ← Back
+        </button>
 
-        <div className="flex mb-4 bg-app-bg rounded-lg p-1 border border-app-border">
-          {['login', 'signup'].map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => {
-                setTab(t)
-                resetForm()
-              }}
-              className={`flex-1 py-2 rounded-md text-sm font-medium transition-colors min-h-[44px] ${
-                tab === t
-                  ? 'bg-app-surface-alt text-app-text'
-                  : 'text-app-subtext hover:text-app-text'
-              }`}
-            >
-              {t === 'login' ? 'Login' : 'Sign Up'}
-            </button>
-          ))}
-        </div>
+        <h1 className="font-heading text-3xl font-bold text-app-accent text-center mb-1">
+          {isLogin ? 'Welcome Back' : 'Create Account'}
+        </h1>
+        <p className="text-app-subtext text-center mb-5 text-sm">
+          {isLogin ? 'Log in to your MangoFlip account' : 'Join MangoFlip today'}
+        </p>
 
         {error && (
           <div className="mb-3 p-2.5 rounded-lg bg-loss/10 border border-loss/30 text-loss text-sm">
@@ -139,7 +223,7 @@ export default function Auth({ theme, onToggleTheme, onAuthSuccess }) {
           </div>
         )}
 
-        {tab === 'login' ? (
+        {isLogin ? (
           <form onSubmit={handleLogin} className="space-y-3">
             <div>
               <label className="block text-xs text-app-subtext mb-1">Username</label>

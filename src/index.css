@@ -55,6 +55,155 @@ body {
   font-family: 'Rajdhani', sans-serif;
 }
 
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* ── Floating mango background ── */
+.mango-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mango-particle {
+  position: absolute;
+  bottom: -80px;
+  animation: mango-drift linear infinite;
+  user-select: none;
+  line-height: 1;
+}
+
+@keyframes mango-drift {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--mango-opacity, 0.1);
+  }
+  92% {
+    opacity: var(--mango-opacity, 0.1);
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-fade-in-up-delay {
+  animation: fade-in-up 0.8s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up-delay-2 {
+  animation: fade-in-up 0.8s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+@keyframes result-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  60% {
+    transform: scale(1.05) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.result-popup {
+  animation: result-pop 0.45s ease-out forwards;
+}
+
+/* ── Home play card ── */
+.home-play-card {
+  background-color: #1a1a1a;
+  border-radius: 20px;
+  border: 1px solid rgba(245, 197, 24, 0.25);
+  box-shadow:
+    0 0 30px rgba(245, 197, 24, 0.08),
+    0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+html.light .home-play-card {
+  background-color: var(--color-surface);
+  border-color: rgba(201, 164, 0, 0.3);
+}
+
+/* ── Bet pill buttons ── */
+.bet-pill {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-accent);
+  background-color: transparent;
+  color: var(--color-accent);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  transition: color 0.25s, background-color 0.25s, border-color 0.25s;
+  z-index: 0;
+}
+
+.bet-pill:hover:not(:disabled) {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.bet-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Flip buttons ── */
+.flip-btn {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  border-radius: 16px;
+  min-height: 64px;
+  font-size: 1.2rem;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+  background: linear-gradient(135deg, #ffe566 0%, #f5c518 45%, #c9a012 100%);
+  color: #000000;
+  border: none;
+  box-shadow: 0 4px 20px rgba(245, 197, 24, 0.4);
+}
+
+.flip-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.flip-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 24px rgba(245, 197, 24, 0.5);
+}
+
+.flip-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 input[type='number']::-webkit-inner-spin-button,
 input[type='number']::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -88,79 +237,6 @@ input[type='number'] {
 .card:hover {
   box-shadow: 0 0 14px rgba(var(--color-accent-rgb), 0.3);
   border-color: rgba(var(--color-accent-rgb), 0.4);
-}
-
-/* ── Bet pill buttons ── */
-.bet-pill {
-  position: relative;
-  overflow: hidden;
-  border-radius: 9999px;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  color: var(--color-accent);
-  font-family: 'Rajdhani', sans-serif;
-  font-weight: 600;
-  transition: color 0.25s, border-color 0.25s;
-  z-index: 0;
-}
-
-.bet-pill::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
-  z-index: -1;
-}
-
-.bet-pill:hover:not(:disabled)::before {
-  transform: scaleX(1);
-}
-
-.bet-pill:hover:not(:disabled) {
-  color: var(--color-on-accent);
-  border-color: var(--color-accent);
-}
-
-.bet-pill:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-/* ── Flip buttons ── */
-.flip-btn {
-  font-family: 'Rajdhani', sans-serif;
-  font-weight: 700;
-  border-radius: 0.75rem;
-  min-height: 60px;
-  font-size: 1.25rem;
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-
-.flip-btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-.flip-btn-heads {
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
-  box-shadow: 0 4px 16px rgba(var(--color-accent-rgb), 0.35);
-}
-
-.flip-btn-heads:hover:not(:disabled) {
-  background-color: var(--color-accent-hover);
-}
-
-.flip-btn-tails {
-  background-color: var(--color-surface);
-  color: var(--color-accent);
-  border: 2px solid var(--color-accent);
-}
-
-.flip-btn-tails:hover:not(:disabled) {
-  background-color: rgba(var(--color-accent-rgb), 0.1);
 }
 
 /* ── Theme-aware inputs ── */

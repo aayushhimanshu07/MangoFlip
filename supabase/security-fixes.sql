@@ -255,11 +255,11 @@ begin
 
   perform set_config('app.internal_balance_update', 'true', true);
 
-  v_new_balance := v_balance + 200;
+  v_new_balance := v_balance + 500;
   update public.users_profile set balance = v_new_balance where id = v_user_id;
 
   insert into public.transactions (from_id, to_id, amount, type)
-  values (v_user_id, v_user_id, 200, 'ad_reward');
+  values (v_user_id, v_user_id, 500, 'ad_reward');
 
   return jsonb_build_object('new_balance', v_new_balance);
 end;

@@ -1,8 +1,8 @@
 .terminal-root {
   background-color: #0d0d0d;
   color: #00ff88;
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 0.875rem;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -10,6 +10,7 @@
   background-color: #111111;
   border-bottom: 1px solid #1a3a2a;
   color: #00cc6a;
+  font-size: 15px;
 }
 
 .terminal-output {
@@ -23,18 +24,20 @@
 .terminal-input-bar {
   background-color: #111111;
   border-top: 1px solid #1a3a2a;
+  min-height: 56px;
 }
 
 .terminal-prompt {
   color: #00ff88;
   font-weight: bold;
+  font-size: 15px;
 }
 
 .terminal-input {
   color: #00ff88;
   caret-color: #00ff88;
   font-family: inherit;
-  font-size: inherit;
+  font-size: 15px;
 }
 
 .terminal-cursor {

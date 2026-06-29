@@ -13,22 +13,29 @@ export default function Coin({ flipping, result }) {
     return () => clearTimeout(timer)
   }, [flipping, spinDeg])
 
-  const transform = flipping ? undefined : `rotateY(${restDeg}deg)`
+  const transform = flipping || !restDeg ? undefined : `rotateY(${restDeg}deg)`
 
   return (
-    <div className={`coin-scene mx-auto ${!flipping ? 'idle-glow' : ''}`}>
+    <div className="coin-scene mx-auto">
       <div
-        className={`coin ${flipping ? 'flipping' : ''}`}
+        className={`coin ${flipping ? 'flipping' : restDeg ? '' : 'coin-idle'}`}
         style={{
           '--spin-deg': `${spinDeg}deg`,
-          transform: flipping ? undefined : transform,
+          transform,
         }}
       >
+        <div className="coin-edge-ring" />
         <div className="coin-face coin-face-heads">
-          <span className="coin-letter">H</span>
+          <div className="coin-face-inner">
+            <span className="coin-icon">👑</span>
+            <span className="coin-label">Heads</span>
+          </div>
         </div>
         <div className="coin-face coin-face-tails">
-          <span className="coin-letter">T</span>
+          <div className="coin-face-inner">
+            <span className="coin-icon">★</span>
+            <span className="coin-label">Tails</span>
+          </div>
         </div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 .coin-scene {
-  perspective: 800px;
-  width: 150px;
-  height: 150px;
+  perspective: 900px;
+  width: 160px;
+  height: 160px;
 }
 
 @media (min-width: 768px) {
@@ -11,16 +11,16 @@
   }
 }
 
-.coin-scene.idle-glow .coin {
-  animation: coin-pulse 2.5s ease-in-out infinite;
-}
-
 .coin {
   width: 100%;
   height: 100%;
   position: relative;
   transform-style: preserve-3d;
   transition: none;
+}
+
+.coin-idle {
+  animation: coin-idle-spin 6s linear infinite;
 }
 
 .coin.flipping {
@@ -32,14 +32,57 @@
   inset: 0;
   border-radius: 50%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   backface-visibility: hidden;
-  border: 4px solid #c9a012;
-  background: radial-gradient(circle at 35% 35%, #ffe566, #f5c518 45%, #b8860b 100%);
+  background: radial-gradient(circle at 40% 35%, #ffd700 0%, #f5c518 40%, #b8860b 100%);
+  border: 5px solid #8b6914;
   box-shadow:
-    inset 0 0 20px rgba(255, 255, 255, 0.3),
-    0 8px 24px rgba(0, 0, 0, 0.5);
+    inset 0 0 16px rgba(255, 255, 255, 0.35),
+    inset 0 -4px 12px rgba(0, 0, 0, 0.25),
+    0 10px 28px rgba(0, 0, 0, 0.55),
+    0 0 0 3px #8b6914;
+}
+
+.coin-face-inner {
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  border: 3px solid #b8860b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 230, 100, 0.3), transparent 70%);
+}
+
+.coin-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+@media (min-width: 768px) {
+  .coin-icon {
+    font-size: 2.8rem;
+  }
+}
+
+.coin-label {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #5c4a00;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .coin-label {
+    font-size: 0.75rem;
+  }
 }
 
 .coin-face-heads {
@@ -50,27 +93,21 @@
   transform: rotateY(180deg);
 }
 
-.coin-letter {
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 4rem;
-  font-weight: 700;
-  color: #5c4a00;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
-  user-select: none;
+.coin-edge-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  transform: translateZ(-8px);
+  background: linear-gradient(90deg, #6b5010, #d4a017 30%, #8b6914 70%, #6b5010);
+  box-shadow: 0 0 8px rgba(139, 105, 20, 0.6);
 }
 
-@media (min-width: 768px) {
-  .coin-letter {
-    font-size: 5rem;
+@keyframes coin-idle-spin {
+  from {
+    transform: rotateY(0deg);
   }
-}
-
-@keyframes coin-pulse {
-  0%, 100% {
-    filter: drop-shadow(0 0 8px rgba(245, 197, 24, 0.3));
-  }
-  50% {
-    filter: drop-shadow(0 0 22px rgba(245, 197, 24, 0.65));
+  to {
+    transform: rotateY(360deg);
   }
 }
 
